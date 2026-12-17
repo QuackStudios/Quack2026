@@ -18,7 +18,7 @@
 @media(max-width:760px){.hero-grid{padding-bottom:54px}.hero h1{font-size:clamp(48px,9vw,76px)}}
 
 
-/* Use the homepage's blue field and keep the service cards at its lower edge. */
+/* Keep the original split hero within the shared site chrome. */
 .services-page {
   --pad: clamp(18px, 4vw, 65px);
   font-family: Corporate Inter, Inter, Arial, sans-serif;
@@ -36,112 +36,32 @@
 }
 
 .services-page .hero {
-  width: 100%;
-  padding: 0 var(--pad);
-  background: var(--corporate-hero-art);
-}
-
-.services-page .hero::before {
-  background-image: var(--corporate-hero-grid);
-  background-size: 68px 68px;
-  opacity: .15;
-  mask-image: none;
+  min-height: 100svh;
+  padding: var(--corporate-header-height) var(--pad) 0;
+  display: grid;
+  align-items: center;
 }
 
 .services-page .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(min-content, 1fr) auto;
-  align-items: end;
-  gap: 0;
-  min-height: 100svh;
+  width: 100%;
   max-width: 1620px;
-  padding: var(--corporate-header-height) 0 0;
-}
-
-.services-page .hero-copy {
-  align-self: center;
-  text-align: center;
-  padding-block: clamp(20px, 5svh, 52px);
-}
-
-.services-page .hero .eyebrow {
-  margin-bottom: clamp(12px, 2.8svh, 24px);
-  color: #d1e2ff;
-  font-size: 11px;
-  letter-spacing: .24em;
+  min-height: 0;
+  padding-block: clamp(36px, 6svh, 70px);
 }
 
 .services-page .hero h1 {
-  font-size: clamp(42px, min(6.7vw, 13svh), 101px);
-  font-weight: 670;
-  line-height: .97;
-  letter-spacing: -.075em;
-}
-
-.services-page .hero h1 span { color: #b9d3ff; }
-
-.services-page .hero-desc {
-  max-width: 640px;
-  margin: clamp(12px, 2.8svh, 25px) auto;
-  color: #e7f1ff;
+  font-weight: 690;
 }
 
 .services-page .hero-cta {
   border-radius: 999px;
 }
 
-.services-page .system-display {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.services-page .system-top {
-  padding: 0 0 10px;
-}
-
-.services-page .system-stack {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr) 18px) minmax(0, 1fr);
-  align-items: center;
-}
-
-.services-page .system-node {
-  height: 100%;
-  min-width: 0;
-  min-height: 76px;
-  padding: 12px clamp(8px, 1.2vw, 18px);
-  gap: clamp(8px, 1.2vw, 18px);
-  border-radius: 12px 12px 0 0;
-  background: #f8faff;
-}
-
-.services-page .system-node:is(:hover, :focus-visible) {
-  transform: translateY(-3px);
-}
-
-.services-page .system-wire {
-  width: 100%;
-  height: 2px;
-  margin: 0;
-}
-
-.services-page .system-wire span {
-  inset: 0 auto 0 0;
-  width: 9px;
-  height: 2px;
-  animation-name: service-connection;
-}
-
-@keyframes service-connection {
-  0%, 20% { transform: translateX(-9px); }
-  60%, 100% { transform: translateX(18px); }
+.system-bottom {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 19px 2px 1px;
+  color: #d8e7ff;
 }
 
 .section-nav-inner, .chapter { max-width: 1620px; }
@@ -160,38 +80,8 @@
   transform: none;
 }
 
-@media (max-width: 1050px) {
-  .services-page .node-next { display: none; }
-}
-
 @media (max-width: 760px) {
   .services-page .hero h1 {
     font-size: clamp(37px, 9.5vw, 68px);
   }
-
-  .services-page .hero-desc { font-size: clamp(15px, 4vw, 18px); }
-
-  .services-page .hero-cta { padding: 10px 19px; }
-
-  .services-page .system-stack {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .services-page .system-wire { display: none; }
-
-  .services-page .system-node {
-    min-height: 55px;
-    padding: 7px 8px;
-  }
-
-  .services-page .system-node:nth-of-type(-n+2) { border-radius: 12px; }
-
-  .services-page .system-node strong { font-size: 16px; }
-  .services-page .system-node small { font-size: 10px; }
-  .services-page .node-icon { width: 32px; height: 32px; }
-}
-
-.services-page .system-node:focus-visible {
-  outline-offset: -4px;
 }
