@@ -21,6 +21,7 @@
 /* Keep the original split hero within the shared site chrome. */
 .services-page {
   --pad: clamp(18px, 4vw, 65px);
+  --services-nav-height: 74px;
   font-family: Corporate Inter, Inter, Arial, sans-serif;
 }
 
@@ -36,7 +37,7 @@
 }
 
 .services-page .hero {
-  min-height: 100svh;
+  min-height: calc(100svh - var(--services-nav-height));
   padding: var(--corporate-header-height) var(--pad) 0;
   display: grid;
   align-items: center;
@@ -66,7 +67,17 @@
 
 .section-nav-inner, .chapter { max-width: 1620px; }
 
-.services-page .section-nav-inner a { text-decoration: none; }
+.services-page .section-nav-inner {
+  min-height: calc(var(--services-nav-height) - 1px);
+  align-items: stretch;
+}
+
+.services-page .section-nav-inner a {
+  display: grid;
+  align-content: center;
+  padding-block: 0;
+  text-decoration: none;
+}
 
 .services-page .chapters { background: var(--corporate-section-background); }
 
@@ -81,7 +92,46 @@
 }
 
 @media (max-width: 760px) {
+  .services-page { --services-nav-height: 51px; }
+
+  .services-page .hero-grid {
+    gap: 18px;
+    padding-block: 16px;
+  }
+
   .services-page .hero h1 {
     font-size: clamp(37px, 9.5vw, 68px);
   }
+
+  .services-page .system-display { padding: 14px; }
+
+  .services-page .system-node {
+    min-height: 52px;
+    padding-block: 8px;
+  }
+
+  .services-page .system-wire { height: 12px; }
+  .services-page .system-bottom { margin-top: 12px; }
+}
+
+@media (max-width: 760px) and (max-height: 760px) {
+  .services-page .hero-grid { gap: 12px; padding-block: 12px; }
+  .services-page .hero .eyebrow { margin-bottom: 12px; }
+  .services-page .hero-desc { margin-block: 12px 16px; font-size: 15px; }
+  .services-page .hero-cta { padding-block: 10px; }
+  .services-page .system-top { padding-bottom: 10px; }
+  .services-page .system-display { padding: 10px; }
+
+  .services-page .system-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .services-page .system-wire,
+  .services-page .node-next { display: none; }
+  .services-page .system-node { gap: 6px; padding-inline: 7px; }
+  .services-page .node-icon { width: 29px; height: 29px; }
+  .services-page .system-node strong { font-size: 15px; }
+  .services-page .system-node small { font-size: 10px; }
 }
