@@ -19,6 +19,31 @@
         location.assign("/services/" + (legacyServiceLink ? link.search + link.hash : ""));
       }, true);
     </script>
+    <script>
+      // The legacy homepage renders its footer links after loading its app.
+      window.addEventListener("DOMContentLoaded", () => {
+        function addApproachLink() {
+          const services = document.querySelector('.footer-nav-link[href="./services"], .footer-nav-link[href="/services/"]');
+          if (!services) return false;
+          if (!services.parentElement.querySelector('a[href="/approach/"]')) {
+            const approach = document.createElement("a");
+            approach.className = services.className;
+            approach.href = "/approach/";
+            approach.textContent = "Approach";
+            approach.dataset.barbaPrevent = "self";
+            services.after(approach);
+          }
+          return true;
+        }
+
+        if (addApproachLink()) return;
+        const observer = new MutationObserver(() => {
+          if (addApproachLink()) observer.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+      }, { once: true });
+    </script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=G-4Q08QJPY26"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
