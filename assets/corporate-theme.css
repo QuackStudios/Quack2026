@@ -1,0 +1,9 @@
+:root {
+  --corporate-section-background: #f3f5f8;
+  --corporate-hero-art:
+    radial-gradient(ellipse at 82% 30%, #78a4ff73, transparent 40%),
+    linear-gradient(123deg, #1749cf 0%, #2776ef 65%, #1560c8 100%);
+  --corporate-hero-grid:
+    linear-gradient(#ffffff25 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff25 1px, transparent 1px);
+}

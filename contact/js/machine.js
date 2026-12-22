@@ -274,7 +274,7 @@
   async function start() {
     fit();
     const big = matchMedia("(min-resolution: 1.5dppx), (min-width: 2200px)").matches ? "@2x" : "";   // same test as the preload tags in index.html
-    const img = await load(`/contact/assets/machine${big}.avif`).catch(() => load(`/contact/assets/machine${big}.webp`));
+    const img = await load(`assets/machine${big}.avif`).catch(() => load(`assets/machine${big}.webp`));
     await img.decode?.().catch(() => {});
     atlas = img; density = big ? 2 : 1;
     if (!calm.matches) still = 3.86;            // a breath before the first click
