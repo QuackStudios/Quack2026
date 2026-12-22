@@ -1924,6 +1924,7 @@
     <script type="module" src="./assets/corporate-automation.js?v=357c1244"></script>
     <script type="module" src="./assets/corporate-continuity.js?v=5babd937"></script>
     <script defer src="/assets/attribution.js?v=049d172d"></script>
+    <script defer src="/assets/audit-sheet.js?v=9ff45154"></script>
   <meta name="description" content="Quack Studios builds websites, search campaigns and lead systems for growing Australian businesses. Based in Brisbane.">
   <link rel="canonical" href="https://quackstudios.com.au/">
   <meta property="og:site_name" content="Quack Studios">
@@ -1976,10 +1977,15 @@
               High-performing websites, qualified lead generation and connected
               business systems—built to produce measurable outcomes.
             </p>
-            <form class="auditbar" action="/website-audit/#request" onsubmit="audit(event)">
+            <form class="auditbar" action="/website-audit/#request" data-audit-bar>
               <span class="globe">◎</span
               ><input
-                type="url"
+                type="text"
+                inputmode="url"
+                autocomplete="url"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="300"
                 required
                 placeholder="Enter your website to see what's possible"
                 aria-label="Website URL"
@@ -2687,12 +2693,6 @@
         );
         document.querySelectorAll(".qs-scene").forEach((el) => obs.observe(el));
       })();
-      function audit(event) {
-        event.preventDefault();
-        const website = event.currentTarget.querySelector("input").value;
-        const fragment = new URLSearchParams({ website });
-        window.location.assign("/website-audit/#request");
-      }
     </script>
   </body>
 </html>
